@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences for prayer city and daily productivity goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Display name shown in greetings." },
+        "cityId": { "type": "string", "description": "Selected Indonesian city preset ID for prayer time calculation." },
+        "dailyTaskGoal": { "type": "integer", "description": "Daily completed tasks target." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "cityId", "dailyTaskGoal", "createdAt", "updatedAt"]
+    },
+    "TodoTask": {
+      "title": "TodoTask",
+      "description": "Personal to-do task or daily habit item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Short task title." },
+        "description": { "type": "string", "description": "Optional notes for the task." },
+        "category": { "type": "string", "enum": ["IBADAH", "KERJA", "BELAJAR", "PRIBADI", "KELUARGA"] },
+        "priority": { "type": "string", "enum": ["TINGGI", "SEDANG", "RENDAH"] },
+        "dueDateKey": { "type": "string", "description": "Optional due date formatted as YYYY-MM-DD." },
+        "completed": { "type": "boolean", "description": "Completion flag." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "category", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "FinanceTransaction": {
+      "title": "FinanceTransaction",
+      "description": "Personal income or expense entry in Indonesian Rupiah.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Transaction title or merchant." },
+        "amount": { "type": "integer", "description": "Amount in whole Rupiah (> 0)." },
+        "txType": { "type": "string", "enum": ["INCOME", "EXPENSE"] },
+        "category": { "type": "string", "description": "Category key such as GAJI, SEDEKAH, MAKAN, etc." },
+        "dateKey": { "type": "string", "description": "Transaction date formatted as YYYY-MM-DD." },
+        "note": { "type": "string", "description": "Optional note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "amount", "txType", "category", "dateKey", "createdAt", "updatedAt"]
+    },
+    "PrayerLog": {
+      "title": "PrayerLog",
+      "description": "Daily checklist of obligatory and sunnah prayers keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "subuh": { "type": "boolean" },
+        "dzuhur": { "type": "boolean" },
+        "ashar": { "type": "boolean" },
+        "maghrib": { "type": "boolean" },
+        "isya": { "type": "boolean" },
+        "dhuha": { "type": "boolean" },
+        "tahajud": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "subuh", "dzuhur", "ashar", "maghrib", "isya", "dhuha", "tahajud", "createdAt", "updatedAt"]
+    },
+    "QuranProgress": {
+      "title": "QuranProgress",
+      "description": "Last-read surah/ayah and bookmarked ayah keys.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lastSurahNumber": { "type": "integer" },
+        "lastSurahName": { "type": "string" },
+        "lastAyahNumber": { "type": "integer" },
+        "bookmarkedKeys": { "type": "array", "description": "Bounded list of 'surah:ayah' bookmark strings (max 50)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lastSurahNumber", "lastSurahName", "lastAyahNumber", "bookmarkedKeys", "createdAt", "updatedAt"]
+    },
+    "DzikirState": {
+      "title": "DzikirState",
+      "description": "Digital tasbih counter state and cumulative totals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "totalCount": { "type": "integer" },
+        "todayCount": { "type": "integer" },
+        "currentCount": { "type": "integer" },
+        "activePresetId": { "type": "string" },
+        "todayDateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "totalCount", "todayCount", "currentCount", "activePresetId", "todayDateKey", "createdAt", "updatedAt"]
+    },
+    "AgendaEvent": {
+      "title": "AgendaEvent",
+      "description": "Scheduled calendar event or study session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "startTime": { "type": "string" },
+        "location": { "type": "string" },
+        "category": { "type": "string", "enum": ["KAJIAN", "RAPAT", "KELUARGA", "DEADLINE", "OLAHRAGA", "PRIBADI"] },
+        "note": { "type": "string" },
+        "reminderEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "dateKey", "startTime", "category", "reminderEnabled", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Completed Islamic & productivity quiz attempt record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topicId": { "type": "string" },
+        "topicTitle": { "type": "string" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "topicId", "topicTitle", "correctCount", "totalQuestions", "xpEarned", "createdAt", "updatedAt"]
+    },
+    "GratitudeNote": {
+      "title": "GratitudeNote",
+      "description": "Daily reflection or gratitude journal entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "mood": { "type": "string", "enum": ["BERSYUKUR", "TENANG", "SEMANGAT", "LELAH", "REFLEKTIF"] },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "mood", "dateKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user preference document."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TodoTask" },
+      "description": "User's personal to-do list items."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/FinanceTransaction" },
+      "description": "User's personal income and expense records."
+    },
+    "/users/{userId}/prayer_logs/{dateKey}": {
+      "schema": { "$ref": "#/entities/PrayerLog" },
+      "description": "Daily prayer checklist keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/quran_progress/{docId}": {
+      "schema": { "$ref": "#/entities/QuranProgress" },
+      "description": "Quran reading position and bookmarked ayah keys."
+    },
+    "/users/{userId}/dzikir_state/{docId}": {
+      "schema": { "$ref": "#/entities/DzikirState" },
+      "description": "Digital tasbih counter progress and cumulative counts."
+    },
+    "/users/{userId}/agenda_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AgendaEvent" },
+      "description": "Scheduled calendar and agenda items."
+    },
+    "/users/{userId}/quiz_results/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Saved quiz score attempts and XP."
+    },
+    "/users/{userId}/gratitude_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/GratitudeNote" },
+      "description": "Personal gratitude and reflection notes."
+    }
+  }
+}

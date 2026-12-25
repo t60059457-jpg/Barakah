@@ -1,0 +1,6 @@
+{
+  "name": "Barakah",
+  "description": "Aplikasi produktivitas Muslim all-in-one: to-do list, keuangan, jadwal sholat, Al-Quran, kuis islami, dan agenda harian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
